@@ -55,7 +55,9 @@ export function InvitationGreeting() {
           {/* 招待状本文 (句読点なし、忌み言葉なしマナー準守) */}
           <div className="space-y-6 text-xs sm:text-sm md:text-base text-[var(--color-text)] leading-[2.6] tracking-widest font-mincho md:px-4">
             <p>
-              謹啓　盛夏の候　皆様には益々ご清祥のことと
+              謹啓　盛夏の候　皆様には
+              <br />
+              益々ご清祥のことと
               <br />
               お慶び申し上げます
             </p>
@@ -73,7 +75,7 @@ export function InvitationGreeting() {
               何卒ご出席くださいますよう　ご案内申し上げます
             </p>
             <p className="pt-4 text-right pr-4 opacity-80 text-xs sm:text-sm">
-              敬白
+              謹白
             </p>
           </div>
 

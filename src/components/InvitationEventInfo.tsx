@@ -82,23 +82,25 @@ export function InvitationEventInfo() {
                     <p className="text-sm sm:text-base md:text-lg font-bold mt-1">
                       午後 2:30 <span className="text-xs">開始</span>
                     </p>
-                    <p className="text-[10px] sm:text-xs text-[var(--color-text-light)] mt-0.5">
-                      （受付 午後 1:30〜）
-                    </p>
+       
                   </div>
                   <div>
                     <p className="text-xs text-[var(--color-text-light)]">
                       披露宴
                     </p>
                     <p className="text-sm sm:text-base md:text-lg font-bold mt-1">
-                      午後 3:15 <span className="text-xs">開始</span>
+                      午後 3:30 <span className="text-xs">開始</span>
                     </p>
                   </div>
                 </div>
               </div>
             </div>
             <div className="mt-8 pt-4 border-t border-[var(--color-border-light)] text-[10px] sm:text-xs text-[var(--color-text-light)] leading-relaxed">
-              ※受付のお願いや親族紹介のある方は、別途付箋に記載されたお時間までにお越しいただけますようお願い申し上げます。
+              【一般・乾杯・主賓用】
+              <br />
+              誠に恐縮に存じますが挙式にもご列席賜りたく
+              <br />
+              当日14時10分迄にお越しくださいますようお願い申し上げます
             </div>
           </div>
 
