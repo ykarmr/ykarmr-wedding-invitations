@@ -39,7 +39,15 @@ export default function InvitationPage() {
         </Suspense>
 
         {/* 7. 開催概要 & アクセス */}
-        <InvitationEventInfo />
+        <Suspense
+          fallback={
+            <div className="py-12 text-center text-xs opacity-50 font-mincho">
+              Loading...
+            </div>
+          }
+        >
+          <InvitationEventInfo />
+        </Suspense>
 
         {/* 8. RSVP（出欠フォーム） */}
         <InvitationRsvp />
