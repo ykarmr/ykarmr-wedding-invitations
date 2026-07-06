@@ -1,11 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useInView } from "@/hooks/useInView";
 
 export function InvitationEventInfo() {
   const { ref, isInView } = useInView();
   const [activeTab, setActiveTab] = useState<"train" | "taxi">("train");
+  const searchParams = useSearchParams();
+  const role = searchParams.get("role") || undefined;
+  const [activeRole, setActiveRole] = useState<string | undefined>(role);
+
+  useEffect(() => {
+    setActiveRole(role);
+  }, [role]);
 
   return (
     <section
@@ -82,7 +90,6 @@ export function InvitationEventInfo() {
                     <p className="text-sm sm:text-base md:text-lg font-bold mt-1">
                       午後 2:30 <span className="text-xs">開始</span>
                     </p>
-       
                   </div>
                   <div>
                     <p className="text-xs text-[var(--color-text-light)]">
@@ -95,13 +102,14 @@ export function InvitationEventInfo() {
                 </div>
               </div>
             </div>
-            <div className="mt-8 pt-4 border-t border-[var(--color-border-light)] text-[10px] sm:text-xs text-[var(--color-text-light)] leading-relaxed">
-              【一般・乾杯・主賓用】
-              <br />
-              誠に恐縮に存じますが挙式にもご列席賜りたく
-              <br />
-              当日14時10分迄にお越しくださいますようお願い申し上げます
-            </div>
+
+            {(activeRole !== "family" && activeRole !== "reception") && (
+              <div className="mt-8 pt-4 border-t border-[var(--color-border-light)] text-[10px] sm:text-xs text-[var(--color-text-light)] leading-relaxed">
+                誠に恐縮に存じますが挙式にもご列席賜りたく
+                <br />
+                当日14時10分迄にお越しくださいますようお願い申し上げます
+              </div>
+            )}
           </div>
 
           {/* 会場情報 */}

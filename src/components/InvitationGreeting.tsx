@@ -82,7 +82,7 @@ export function InvitationGreeting() {
           {/* 差出日と差出人 */}
           <div className="mt-12 pt-8 border-t border-[var(--color-border-light)] max-w-sm mx-auto space-y-4">
             <p className="text-xs tracking-[0.2em] text-[var(--color-text-light)]">
-              令和八年 七月吉日
+              2026年 7月吉日
             </p>
             <div className="flex flex-col sm:flex-row justify-center items-center sm:items-baseline gap-2 sm:gap-6 mt-4">
               <div className="text-base sm:text-lg md:text-xl font-bold tracking-widest text-[var(--color-text-dark)] font-mincho">
