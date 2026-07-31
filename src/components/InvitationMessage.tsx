@@ -1,24 +1,181 @@
 "use client";
 
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useInView } from "@/hooks/useInView";
 import updateEnvPath from "@/utils/updateEnvPath";
+
+// 新郎・新婦それぞれの写真リスト
+const groomPhotos = [
+  { src: "/images/groom1.jpeg", position: "center top" },
+  { src: "/images/groom2.jpeg", position: "center top" },
+  { src: "/images/groom3.jpeg", position: "center top" },
+];
+
+const bridePhotos = [
+  { src: "/images/bride1.jpeg", position: "center top" },
+  { src: "/images/bride2.jpeg", position: "center top" },
+  { src: "/images/bride3.jpeg", position: "center top" },
+];
 
 const messages = [
   {
     role: "新郎",
     name: "勇樹",
     nameRomaji: "Yuki",
-    image: updateEnvPath("/images/groom.jpg"),
     alt: "新郎 有村 勇樹",
+    photos: groomPhotos,
   },
   {
     role: "新婦",
     name: "紗弥香",
     nameRomaji: "Sayaka",
-    image: updateEnvPath("/images/bride.jpg"),
     alt: "新婦 池上 紗弥香",
+    photos: bridePhotos,
   },
 ];
+
+const SLIDE_INTERVAL = 4000; // ミリ秒
+
+type PhotoSlide = { src: string; position: string };
+
+function PersonSlideshow({
+  photos,
+  alt,
+  isEven,
+}: {
+  photos: PhotoSlide[];
+  alt: string;
+  isEven: boolean;
+}) {
+  const [currentIdx, setCurrentIdx] = useState(0);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // 画像の存在チェック（onError で除外）
+  const [checkedPhotos, setCheckedPhotos] = useState<PhotoSlide[]>([]);
+
+  useEffect(() => {
+    // 画像をプリロードして存在チェック
+    let cancelled = false;
+    const results: PhotoSlide[] = [];
+
+    Promise.all(
+      photos.map(
+        (photo) =>
+          new Promise<void>((resolve) => {
+            const img = new Image();
+            img.onload = () => {
+              results.push(photo);
+              resolve();
+            };
+            img.onerror = () => {
+              resolve(); // 404 などはスキップ
+            };
+            img.src = updateEnvPath(photo.src);
+          }),
+      ),
+    ).then(() => {
+      if (!cancelled) {
+        // 元の順序を維持
+        const ordered = photos.filter((p) => results.includes(p));
+        setCheckedPhotos(ordered.length > 0 ? ordered : [photos[0]]);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [photos]);
+
+  const activePhotos = checkedPhotos.length > 0 ? checkedPhotos : [photos[0]];
+
+  useEffect(() => {
+    if (activePhotos.length <= 1) return;
+
+    timerRef.current = setInterval(() => {
+      setCurrentIdx((prev) => (prev + 1) % activePhotos.length);
+    }, SLIDE_INTERVAL);
+
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, [activePhotos.length]);
+
+  const goTo = useCallback(
+    (idx: number) => {
+      setCurrentIdx(idx);
+      if (timerRef.current) clearInterval(timerRef.current);
+      timerRef.current = setInterval(() => {
+        setCurrentIdx((prev) => (prev + 1) % activePhotos.length);
+      }, SLIDE_INTERVAL);
+    },
+    [activePhotos.length],
+  );
+
+  return (
+    <div className="relative w-full md:w-1/2 overflow-hidden flex-shrink-0 aspect-[4/3] group">
+      {/* スライド画像 */}
+      {activePhotos.map(({ src, position }, idx) => (
+        <img
+          key={src}
+          src={updateEnvPath(src)}
+          alt={idx === 0 ? alt : ""}
+          className={`w-full h-full object-cover object-top absolute inset-0 transition-opacity duration-[1500ms] ease-in-out [will-change:opacity] ${
+            idx === currentIdx ? "opacity-100" : "opacity-0"
+          }`}
+          style={{ objectPosition: position }}
+        />
+      ))}
+
+
+
+      {/* ドットインジケーター（2枚以上ある場合のみ表示） */}
+      {activePhotos.length > 1 && (
+        <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          {activePhotos.map((_, idx) => (
+            <button
+              key={`dot-${idx}`}
+              type="button"
+              aria-label={`スライド ${idx + 1}`}
+              onClick={() => goTo(idx)}
+              className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
+                idx === currentIdx
+                  ? "bg-[var(--color-gold-light)] scale-125"
+                  : "bg-white/50 hover:bg-white/80"
+              }`}
+            />
+          ))}
+        </div>
+      )}
+
+      {/* 常時表示の小さなドットインジケーター */}
+      {activePhotos.length > 1 && (
+        <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-2 z-10 group-hover:opacity-0 transition-opacity duration-300">
+          {activePhotos.map((_, idx) => (
+            <div
+              key={`static-dot-${idx}`}
+              className={`rounded-full transition-all duration-500 ${
+                idx === currentIdx
+                  ? "w-4 h-1 bg-[var(--color-gold-light)]"
+                  : "w-1 h-1 bg-white/40"
+              }`}
+            />
+          ))}
+        </div>
+      )}
+
+      {/* スライド番号バッジ（複数枚の場合） */}
+      {activePhotos.length > 1 && (
+        <div
+          className="absolute top-3 right-3 z-10 text-white/60 text-[10px] tracking-widest select-none"
+          style={{ fontFamily: "var(--font-vintage-serif)" }}
+        >
+          {String(currentIdx + 1).padStart(2, "0")}&nbsp;/&nbsp;
+          {String(activePhotos.length).padStart(2, "0")}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function InvitationMessage() {
   const { ref, isInView } = useInView();
@@ -71,21 +228,12 @@ export function InvitationMessage() {
               transition: `all 0.9s ease ${300 + i * 250}ms`,
             }}
           >
-            {/* 写真 - スマホ横撮り 4:3 比率 */}
-            <div className="relative w-full md:w-1/2 overflow-hidden bg-black flex-shrink-0 aspect-[4/3]">
-              <img
-                src={msg.image}
-                alt={msg.alt}
-                className="w-full h-full object-cover object-top absolute inset-0 vintage-photo hover:scale-[1.04] transition-transform duration-[2500ms]"
-              />
-              <div
-                className={`absolute inset-0 ${
-                  isEven
-                    ? "bg-gradient-to-r from-transparent to-black/20"
-                    : "bg-gradient-to-l from-transparent to-black/20"
-                }`}
-              />
-            </div>
+            {/* スライドショー写真エリア */}
+            <PersonSlideshow
+              photos={msg.photos}
+              alt={msg.alt}
+              isEven={isEven}
+            />
 
             {/* テキストエリア */}
             <div

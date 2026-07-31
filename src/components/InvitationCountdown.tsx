@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { useInView } from "@/hooks/useInView";
 import updateEnvPath from "@/utils/updateEnvPath";
 
-// 挙式日（2026年10月24日 10:30）
-const WEDDING_DATE = new Date("2026-10-24T10:30:00+09:00");
+// 挙式日（2026年10月24日 14:30）
+const WEDDING_DATE = new Date("2026-10-24T14:30:00+09:00");
 
 type TimeLeft = {
   days: number;
