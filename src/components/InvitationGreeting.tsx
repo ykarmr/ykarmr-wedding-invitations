@@ -52,7 +52,7 @@ export function InvitationGreeting() {
             Greetings
           </h2>
 
-          {/* 招待状本文 (句読点なし、忌み言葉なしマナー準守) */}
+          {/* 招待状本文 (句読点なし、忌み言葉なしマナー遵守) */}
           <div className="space-y-6 text-xs sm:text-sm md:text-base text-[var(--color-text)] leading-[2.6] tracking-widest font-mincho md:px-4">
             <p>
               謹啓　盛夏の候

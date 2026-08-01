@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "結婚式招待上のご案内",
-  description: "結婚式招待上のご案内",
+  title: "結婚式招待状のご案内",
+  description: "結婚式招待状のご案内",
   robots: {
     index: false,
     follow: false,
