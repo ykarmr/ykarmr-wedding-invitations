@@ -34,7 +34,7 @@ export function InvitationFusen() {
     },
     family: {
       text: "ご多用中恐縮に存じますが\n親族紹介にもご列席賜りたく\n当日 午後1時30分 までに\nお越しくださいますようお願い申し上げます",
-      note: "※挙式に先立ち親族控室にて親族紹介を行います",
+      note: "※親族紹介は午後1時40分より／挙式は午後2時30分からとなります",
     },
   };
 
@@ -47,6 +47,7 @@ export function InvitationFusen() {
 
   return (
     <section
+      id="fusen"
       ref={ref}
       className="py-16 md:py-20 px-6 relative overflow-hidden"
       style={{

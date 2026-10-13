@@ -82,8 +82,19 @@ export function InvitationEventInfo() {
                     <span className="text-xs sm:text-sm">（土）</span>
                   </p>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {/* 時間が異なる役割持ちには受付時刻を表示しない。一般は通常表示 */}
+                  {!["reception", "family"].includes(activeRole ?? "") && (
+                    <div>
+                      <p className="text-xs text-[var(--color-text-light)]">
+                        受付開始
+                      </p>
+                      <p className="text-base sm:text-lg md:text-xl font-bold mt-1">
+                        午後 1:30 <span className="text-sm">〜</span>
+                      </p>
+                    </div>
+                  )}
+                  <div className={["reception", "family"].includes(activeRole ?? "") ? "" : ""}>
                     <p className="text-xs text-[var(--color-text-light)]">
                       挙式
                     </p>
@@ -103,6 +114,29 @@ export function InvitationEventInfo() {
               </div>
             </div>
 
+            {/* 役割持ち：付箋への誘導CTA（目立つカード形式） */}
+            {["reception", "family"].includes(activeRole ?? "") && (
+              <a
+                href="#fusen"
+                className="group mt-6 flex items-center gap-4 p-4 rounded-xl border-2 border-[var(--color-rose)]/40 bg-gradient-to-r from-[var(--color-rose)]/10 to-[var(--color-rose)]/5 hover:border-[var(--color-rose-dark)]/60 hover:from-[var(--color-rose)]/20 hover:to-[var(--color-rose)]/10 transition-all duration-300 cursor-pointer"
+              >
+                <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[var(--color-rose-dark)]/15 flex items-center justify-center text-[var(--color-rose-dark)] text-base group-hover:bg-[var(--color-rose-dark)] group-hover:text-white transition-all duration-300 shadow-sm">
+                  📋
+                </span>
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs font-bold text-[var(--color-rose-dark)] tracking-wide font-mincho">
+                    ご集合時刻のご案内
+                  </p>
+                  <p className="text-[10px] sm:text-xs text-[var(--color-text-light)] mt-0.5 font-mincho leading-relaxed">
+                    お役目があるため集合時刻が異なります。<br className="hidden sm:block" />上部の付箋にてご確認ください。
+                  </p>
+                </div>
+                <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--color-white)] border border-[var(--color-rose)]/30 flex items-center justify-center text-[var(--color-rose-dark)] text-xs group-hover:bg-[var(--color-rose-dark)] group-hover:text-white group-hover:border-transparent group-hover:-translate-y-1 transition-all duration-300 shadow-sm">
+                  ↑
+                </span>
+              </a>
+            )}
+
             {(activeRole !== "family" && activeRole !== "reception") && (
               <div className="mt-8 pt-4 border-t border-[var(--color-border-light)] text-[10px] sm:text-xs text-[var(--color-text-light)] leading-relaxed">
                 誠に恐縮に存じますが挙式にもご列席賜りたく
@@ -111,6 +145,7 @@ export function InvitationEventInfo() {
               </div>
             )}
           </div>
+
 
           {/* 会場情報 */}
           <div className="border-t-4 border-double border-[var(--color-border)] pt-8 sm:pt-10 flex flex-col justify-between">
